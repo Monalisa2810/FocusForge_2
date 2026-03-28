@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusForge — Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-shell">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="logo">Focus<span>Forge</span></div>
+
+    <button class="nav-link active" onclick="showSection('overview', this)">
+      <span class="icon">◈</span> Overview
+    </button>
+    <button class="nav-link" onclick="showSection('tasks', this)">
+      <span class="icon">✦</span> Tasks
+    </button>
+    <button class="nav-link" onclick="showSection('goals', this)">
+      <span class="icon">◎</span> Goals
+    </button>
+    <button class="nav-link" onclick="showSection('distractions', this)">
+      <span class="icon">⚡</span> Distractions
+    </button>
+    <button class="nav-link" onclick="showSection('sessions', this)">
+      <span class="icon">⏱</span> Sessions
+    </button>
+    <button class="nav-link" onclick="showSection('badges', this)">
+      <span class="icon">★</span> Badges
+    </button>
+
+    <div class="sidebar-footer">
+      <button class="nav-link btn-ghost" onclick="toggleTheme()">
+        <span class="icon">◑</span> Toggle Theme
+      </button>
+      <button class="nav-link btn-ghost" onclick="logout()" style="color:var(--red)">
+        <span class="icon">→</span> Log Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main-content">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <h1 id="section-title">Overview</h1>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <div class="avatar" id="avatar-initials">?</div>
+          <span id="user-name-chip">Loading…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ OVERVIEW ══════════════ -->
+    <section class="page-section active" id="section-overview">
+
+      <!-- Stat cards -->
+      <div class="card-grid">
+        <div class="stat-card" style="--accent-color: var(--accent)">
+          <div class="label">Productivity Score</div>
+          <div class="value" id="score">—</div>
+          <div class="sub">out of 110 pts</div>
+        </div>
+        <div class="stat-card" style="--accent-color: var(--green)">
+          <div class="label">Tasks Completed</div>
+          <div class="value" id="completed">—</div>
+          <div class="sub" id="task-sub">of — total</div>
+        </div>
+        <div class="stat-card" style="--accent-color: var(--amber)">
+          <div class="label">Focus Time</div>
+          <div class="value" id="focus-time">—</div>
+          <div class="sub">minutes today</div>
+        </div>
+        <div class="stat-card" style="--accent-color: var(--red)">
+          <div class="label">Distraction Mins</div>
+          <div class="value" id="distraction">—</div>
+          <div class="sub">logged total</div>
+        </div>
+      </div>
+
+      <!-- Weekly trend chart -->
+      <div class="card mt-2">
+        <div class="section-header">
+          <h3>Weekly Trend</h3>
+          <span class="text-muted">Last 7 days</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="weeklyChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Task breakdown doughnut -->
+      <div class="grid-2 mt-2">
+        <div class="card">
+          <div class="section-header"><h3>Task Breakdown</h3></div>
+          <div class="chart-box" style="height:180px">
+            <canvas id="doughnutChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-header"><h3>Active Timer</h3></div>
+          <div class="timer-label" id="timer-task-name">Select a task to start</div>
+          <div class="timer-display" id="live-timer">00:00:00</div>
+          <div style="display:flex;gap:0.5rem;justify-content:center;margin-top:0.5rem">
+            <button id="startBtn" onclick="startActiveTimer()" class="btn-green btn-sm">▶ Start</button>
+            <button id="stopBtn"  onclick="stopActiveTimer()"  class="btn-danger btn-sm" disabled>■ Stop</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════ TASKS ══════════════ -->
+    <section class="page-section" id="section-tasks">
+      <div class="card mb-2">
+        <div class="section-header"><h3>Add New Task</h3></div>
+        <div class="input-row">
+          <input type="text"   id="taskTitle"    placeholder="Task title">
+          <input type="text"   id="taskCategory" placeholder="Category (e.g. Study)">
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button onclick="addTask()">+ Add</button>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="filterTasks('all', this)">All</button>
+        <button class="tab-btn" onclick="filterTasks('pending', this)">Pending</button>
+        <button class="tab-btn" onclick="filterTasks('in_progress', this)">In Progress</button>
+        <button class="tab-btn" onclick="filterTasks('completed', this)">Completed</button>
+      </div>
+
+      <div id="taskList">
+        <div class="empty">No tasks yet. Add one above!</div>
+      </div>
+    </section>
+
+    <!-- ══════════════ GOALS ══════════════ -->
+    <section class="page-section" id="section-goals">
+      <div class="card mb-2">
+        <div class="section-header"><h3>Set a Goal</h3></div>
+        <div class="input-row">
+          <input type="text"   id="goalTitle"  placeholder="Goal title">
+          <input type="number" id="goalTarget" placeholder="Target (e.g. 10)" min="1">
+          <select id="goalType">
+            <option value="tasks">Task completions</option>
+            <option value="focus_time">Focus minutes</option>
+            <option value="distraction_limit">Max distraction mins</option>
+          </select>
+          <select id="goalPeriod">
+            <option value="daily">Daily</option>
+            <option value="weekly" selected>Weekly</option>
+          </select>
+          <button onclick="addGoal()">+ Add</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header"><h3>Active Goals</h3></div>
+        <div id="goalList"><div class="empty">No goals set yet.</div></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ DISTRACTIONS ══════════════ -->
+    <section class="page-section" id="section-distractions">
+      <div class="card mb-2">
+        <div class="section-header"><h3>Log Distraction</h3></div>
+        <div class="input-row">
+          <input type="text"   id="distType"     placeholder="Type (e.g. Instagram)">
+          <input type="number" id="distMinutes"  placeholder="Minutes" min="1">
+          <select id="distSeverity">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button onclick="addDistraction()">Log</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header"><h3>Distraction History</h3></div>
+        <div id="distractionList"><div class="empty">No distractions logged. 🎉</div></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ SESSIONS ══════════════ -->
+    <section class="page-section" id="section-sessions">
+      <div class="card">
+        <div class="section-header">
+          <h3>Focus Sessions</h3>
+          <span class="text-muted">Last 15 sessions</span>
+        </div>
+        <div id="sessionList"><div class="empty">No sessions recorded yet.</div></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ BADGES ══════════════ -->
+    <section class="page-section" id="section-badges">
+      <div class="card">
+        <div class="section-header"><h3>Your Achievements</h3></div>
+        <div id="badgeList"><div class="empty">Complete tasks to earn badges!</div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

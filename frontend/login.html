@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusForge — Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">Focus<span>Forge</span></div>
+    <p class="auth-subtitle">Sign in to your productivity dashboard</p>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="••••••••">
+    </div>
+
+    <button class="btn-full mt-2" onclick="login()">Sign In</button>
+
+    <p class="auth-link">Don't have an account? <a href="register.html">Register</a></p>
+  </div>
+</div>
+<script src="auth.js"></script>
+</body>
+</html>

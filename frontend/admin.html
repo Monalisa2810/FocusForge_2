@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusForge — Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-shell">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="logo">Focus<span>Forge</span></div>
+    <span class="text-muted" style="font-size:0.72rem;padding:0 0.85rem;margin-bottom:0.5rem">Admin Panel</span>
+
+    <button class="nav-link active" onclick="showAdminSection('users', this)">
+      <span class="icon">◈</span> Users
+    </button>
+    <button class="nav-link" onclick="showAdminSection('tasks', this)">
+      <span class="icon">✦</span> All Tasks
+    </button>
+    <button class="nav-link" onclick="showAdminSection('analytics', this)">
+      <span class="icon">◎</span> Analytics
+    </button>
+    <button class="nav-link" onclick="showAdminSection('distractions', this)">
+      <span class="icon">⚡</span> Distractions
+    </button>
+
+    <div class="sidebar-footer">
+      <button class="nav-link btn-ghost" onclick="toggleTheme()">
+        <span class="icon">◑</span> Toggle Theme
+      </button>
+      <button class="nav-link btn-ghost" onclick="logout()" style="color:var(--red)">
+        <span class="icon">→</span> Log Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main-content">
+
+    <div class="topbar">
+      <h1 id="admin-section-title">Users</h1>
+      <div class="topbar-right">
+        <input type="text" id="searchInput" placeholder="Search…" style="width:180px" oninput="onSearch()">
+      </div>
+    </div>
+
+    <!-- ══════════════ USERS ══════════════ -->
+    <section class="page-section active" id="admin-section-users">
+      <div class="card">
+        <div class="section-header">
+          <h3>Registered Users</h3>
+          <span class="text-muted" id="user-count"></span>
+        </div>
+        <table class="data-table" id="usersTable">
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th>
+            </tr>
+          </thead>
+          <tbody id="userRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══════════════ ALL TASKS ══════════════ -->
+    <section class="page-section" id="admin-section-tasks">
+      <div class="card">
+        <div class="section-header">
+          <h3>All Tasks</h3>
+          <span class="text-muted" id="task-count"></span>
+        </div>
+        <table class="data-table" id="tasksTable">
+          <thead>
+            <tr>
+              <th>User</th><th>Task</th><th>Category</th><th>Priority</th><th>Status</th><th>Duration</th>
+            </tr>
+          </thead>
+          <tbody id="taskRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══════════════ ANALYTICS ══════════════ -->
+    <section class="page-section" id="admin-section-analytics">
+      <!-- Summary stats -->
+      <div class="card-grid" id="adminStatCards"></div>
+
+      <div class="grid-2 mt-2">
+        <!-- Productivity bar chart -->
+        <div class="card">
+          <div class="section-header"><h3>Productivity by User</h3></div>
+          <div class="chart-box"><canvas id="adminBarChart"></canvas></div>
+        </div>
+        <!-- Focus vs Distraction scatter -->
+        <div class="card">
+          <div class="section-header"><h3>Focus vs Distraction</h3></div>
+          <div class="chart-box"><canvas id="adminScatterChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ DISTRACTIONS ══════════════ -->
+    <section class="page-section" id="admin-section-distractions">
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-header"><h3>Distraction Types</h3></div>
+          <div class="chart-box"><canvas id="distPieChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="section-header"><h3>Top Distractions</h3></div>
+          <table class="data-table">
+            <thead><tr><th>Type</th><th>Total Mins</th></tr></thead>
+            <tbody id="distRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
